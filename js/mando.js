@@ -45,6 +45,7 @@
   // ---------- conexión con la tele ----------
 
   var conectado = false;
+  var sinConexionDesde = Date.now();
   var estado = null;           // lo último que ha contado la tele
   var teleVista = 0;
 
@@ -53,7 +54,7 @@
   function pintarConexion() {
     var chip = $('conexion');
     var texto;
-    if (!conectado) { texto = 'Conectando…'; }
+    if (!conectado) { texto = Date.now() - sinConexionDesde < 12000 ? 'Conectando…' : 'Sin conexión. Sigo intentándolo…'; }
     else if (!hayTele()) { texto = 'Sala ' + sala + ' · buscando la tele…'; }
     else if (estado && !estado.empezado) { texto = 'Pulsa OK en la tele'; }
     else { texto = 'Sala ' + sala + ' · tele conectada'; }
@@ -77,6 +78,7 @@
       pintarEstado();
     },
     alCambiar: function (hay) {
+      if (conectado && !hay) { sinConexionDesde = Date.now(); }
       conectado = hay;
       if (hay) { saludar(); }
       pintarConexion();

@@ -46,6 +46,7 @@
 
   var enlace = null;
   var conectado = false;
+  var sinConexionDesde = Date.now();
   var indiceServidor = 0;
 
   // ---------- colocación ----------
@@ -97,7 +98,10 @@
 
   function pintarEspera() {
     var texto;
-    if (!conectado) { texto = 'Conectando…'; }
+    if (!conectado) {
+      texto = Date.now() - sinConexionDesde < 12000 ? 'Conectando…'
+        : 'No consigo conectar. ¿Tiene internet la tele? Sigo intentándolo…';
+    }
     else if (Date.now() - movilVisto < MOVIL_PRESENTE_MS) { texto = 'Móvil conectado. Pega un enlace en el móvil para poner música.'; }
     else { texto = 'Esperando al móvil…'; }
     $('espera-estado').textContent = texto;
@@ -458,6 +462,7 @@
       escucha: 'tv',
       alMensaje: alMensaje,
       alCambiar: function (hay, indice) {
+        if (conectado && !hay) { sinConexionDesde = Date.now(); }
         conectado = hay;
         if (hay) {
           indiceServidor = indice;
