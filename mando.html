@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0b14">
+<title>Marco Fiesta · mando</title>
+<link rel="stylesheet" href="css/mando.css">
+</head>
+<body>
+
+<header>
+  <div class="marca">Marco Fiesta</div>
+  <div id="conexion" class="chip">Conectando…</div>
+</header>
+
+<main>
+  <!-- Sin código de sala en la dirección: se pide a mano. -->
+  <form id="entrar" class="tarjeta" hidden>
+    <h2>Código de la tele</h2>
+    <p class="nota">Son las seis letras que salen en la pantalla.</p>
+    <input id="entrar-sala" type="text" inputmode="text" autocapitalize="characters" autocomplete="off"
+           autocorrect="off" spellcheck="false" maxlength="6" placeholder="ABC234" aria-label="Código de la tele">
+    <p id="entrar-error" class="error" hidden>Ese código no vale. Míralo otra vez en la tele.</p>
+    <button class="principal" type="submit">Entrar</button>
+  </form>
+
+  <section id="micro" class="tarjeta" hidden>
+    <h2>Micrófono</h2>
+
+    <div id="medidor" aria-hidden="true">
+      <div id="medidor-nivel"></div>
+      <div id="medidor-limite"></div>
+    </div>
+    <p id="micro-estado" class="nota">Apagado. La tele no sabe cuánto ruido hay.</p>
+    <p id="micro-error" class="error" hidden></p>
+
+    <button id="micro-boton" class="principal" type="button">Activar micrófono</button>
+
+    <label for="limite">Límite de ruido</label>
+    <input id="limite" type="range" min="-70" max="0" step="1" value="-20">
+    <button id="calibrar" class="secundario" type="button" disabled>Calibrar con el ruido de ahora</button>
+    <p class="nota">Con la fiesta a un volumen normal, pulsa calibrar: el límite se queda un poco por encima.</p>
+
+    <p class="nota">Deja el móvil enchufado, con esta página abierta y lejos de los altavoces.</p>
+  </section>
+
+  <section id="musica" class="tarjeta" hidden>
+    <h2>Música</h2>
+    <p id="sonando" class="sonando">Nada sonando</p>
+
+    <label for="enlace">Enlace de YouTube o SoundCloud</label>
+    <div class="fila">
+      <input id="enlace" type="url" inputmode="url" autocomplete="off" autocapitalize="none"
+             spellcheck="false" placeholder="https://…">
+      <button id="pegar" class="secundario" type="button">Pegar</button>
+    </div>
+    <p id="musica-error" class="error" hidden></p>
+    <p id="musica-ok" class="ok" hidden>Enviado a la tele</p>
+
+    <div class="fila">
+      <button id="poner" class="principal" type="button">Poner ahora</button>
+      <button id="encolar" class="secundario" type="button">A la cola</button>
+    </div>
+
+    <div class="fila controles">
+      <button id="alternar" class="secundario" type="button">Pausa</button>
+      <button id="siguiente" class="secundario" type="button">Siguiente</button>
+    </div>
+    <p id="cola" class="nota"></p>
+  </section>
+</main>
+
+<script src="vendor/paho-mqtt-min.js"></script>
+<script src="js/comun.js"></script>
+<script src="js/enlace.js"></script>
+<script src="js/mando.js"></script>
+</body>
+</html>

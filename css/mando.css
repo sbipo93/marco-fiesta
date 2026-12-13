@@ -1,0 +1,176 @@
+/* Página del móvil: micrófono y mando. */
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #0d0b14;
+  color: #f4f1fa;
+  font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+[hidden] { display: none !important; }
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px 16px 4px;
+  padding-top: calc(16px + env(safe-area-inset-top));
+}
+
+.marca {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #c6ff3d;
+}
+
+.chip {
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: #1d1830;
+  font-size: 13px;
+  color: #b9b3c9;
+}
+
+.chip.bien { color: #c6ff3d; }
+
+main {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 8px 16px calc(32px + env(safe-area-inset-bottom));
+}
+
+.tarjeta {
+  display: block;
+  margin-top: 12px;
+  padding: 18px 16px 16px;
+  border-radius: 18px;
+  background: #1a1626;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+label {
+  display: block;
+  margin: 18px 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #b9b3c9;
+}
+
+.nota { margin: 10px 0 0; font-size: 14px; color: #9a93ad; }
+.error { margin: 10px 0 0; font-size: 14px; font-weight: 600; color: #ff6b76; }
+.ok { margin: 10px 0 0; font-size: 14px; font-weight: 600; color: #c6ff3d; }
+
+.sonando {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- botones y campos ---------- */
+
+button {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 14px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button.principal { background: #c6ff3d; color: #14110c; }
+button.secundario { background: #2b2540; color: #f4f1fa; }
+button.activo { background: #ff2d3d; color: #fff; }
+button:active { transform: scale(0.98); }
+button:disabled { opacity: 0.4; cursor: default; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+input[type="text"],
+input[type="url"] {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  padding: 10px 14px;
+  border: 2px solid #2b2540;
+  border-radius: 14px;
+  background: #0d0b14;
+  color: #f4f1fa;
+  font: inherit;
+}
+
+input[type="text"]:focus,
+input[type="url"]:focus { outline: 0; border-color: #c6ff3d; }
+
+#entrar-sala {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.fila { display: flex; gap: 10px; }
+.fila > * { flex: 1; min-width: 0; }
+.fila > input { flex: 3; }
+.fila > #pegar { margin-top: 0; }
+.controles { margin-top: 8px; }
+
+input[type="range"] {
+  display: block;
+  width: 100%;
+  height: 36px;
+  margin: 0;
+  accent-color: #c6ff3d;
+}
+
+/* ---------- medidor ---------- */
+
+#medidor {
+  position: relative;
+  height: 18px;
+  margin: 6px 0 4px;
+  border-radius: 99px;
+  background: #0d0b14;
+}
+
+#medidor-nivel {
+  position: absolute;
+  left: 0; top: 0;
+  width: 0;
+  height: 100%;
+  border-radius: 99px;
+  background: #c6ff3d;
+  transition: width 0.12s linear;
+}
+
+#medidor.alto #medidor-nivel { background: #ff2d3d; }
+
+#medidor-limite {
+  position: absolute;
+  top: -5px;
+  left: 71%;
+  width: 4px;
+  height: 28px;
+  margin-left: -2px;
+  border-radius: 4px;
+  background: #fff;
+}

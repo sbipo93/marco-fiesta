@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- YouTube no reproduce si la página que lo incrusta no dice quién es. -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Marco Fiesta</title>
+<link rel="stylesheet" href="css/tv.css">
+</head>
+<body>
+
+<!-- Todo lo que no es el hueco del reproductor es marco: su color lo pone tv.js. -->
+<div id="marco" class="inicio sin-micro">
+  <div id="latido"></div>
+
+  <div id="pantalla">
+    <div id="yt-caja"><div id="yt"></div></div>
+    <div id="sc-caja"></div>
+
+    <div id="espera">
+      <div class="espera-texto">
+        <div class="marca">Marco Fiesta</div>
+        <h1>Escanea el código con el móvil</h1>
+        <p>El móvil hace de micrófono y de mando para poner la música.</p>
+        <p class="manual">¿Sin cámara? Abre <b id="espera-url"></b> y escribe <b id="espera-sala"></b></p>
+        <p id="espera-estado">Conectando…</p>
+      </div>
+      <div class="qr"><canvas id="qr" width="10" height="10"></canvas></div>
+    </div>
+
+    <div id="inicio">
+      <div class="marca">Marco Fiesta</div>
+      <button id="empezar" type="button" autofocus>Pulsa OK para empezar</button>
+      <p>El marco se pone rojo cuando el ruido de la sala pasa del límite.</p>
+    </div>
+  </div>
+
+  <div id="barra">
+    <div id="titulo"></div>
+    <div id="aviso">Volumen muy alto</div>
+    <div id="medidor-caja">
+      <span id="medidor-texto">Sin micro</span>
+      <div id="medidor"><div id="medidor-nivel"></div><div id="medidor-limite"></div></div>
+    </div>
+    <div id="sala-mini"></div>
+  </div>
+</div>
+
+<script src="vendor/paho-mqtt-min.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="js/comun.js"></script>
+<script src="js/enlace.js"></script>
+<script src="js/tv.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "marco-fiesta",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Marco para la tele que cambia de color cuando el ruido de la sala sube demasiado",
+  "scripts": {
+    "dev": "node dev/servidor.mjs",
+    "test": "node --test",
+    "e2e": "node dev/prueba-e2e.mjs"
+  },
+  "devDependencies": {
+    "aedes": "^2.1.0",
+    "ws": "^8.23.2"
+  }
+}
